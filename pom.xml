@@ -63,7 +63,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                cl.condominio.app.gestorcondominio/cl.condominio.app.gestorcondominio.HelloApplication
+                                cl.condominio.app.gestorcondominio/cl.condominio.app.gestorcondominio.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
