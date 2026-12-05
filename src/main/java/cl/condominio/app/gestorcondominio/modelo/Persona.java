@@ -1,22 +1,25 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
 public abstract class Persona {
-    private String run, nombre, seguNombre, apellidoPat, apellidoMat;
-    private int numeroContacto;
+    private String run, nombre, apellido, correo;
+    private int numeroContacto, numeroDepartamento;
+    private double multasAcumuladas;
 
     public Persona() {
     }
 
-    public Persona(String run, String nombre, String seguNombre, String apellidoPat, String apellidoMat, int numeroContacto) {
+
+    public Persona(String run, String nombre, String apellido, String correo, int numeroContacto, int numeroDepartamento, double multasAcumuladas) {
         this.run = run;
         this.nombre = nombre;
-        this.seguNombre = seguNombre;
-        this.apellidoPat = apellidoPat;
-        this.apellidoMat = apellidoMat;
+        this.apellido = apellido;
+        this.correo = correo;
         this.numeroContacto = numeroContacto;
+        this.numeroDepartamento = numeroDepartamento;
+        this.multasAcumuladas = multasAcumuladas;
     }
 
-    //==================================
+    //=========Creacion Getter y Setters=====================
 
     public String getRun() {
         return run;
@@ -34,28 +37,20 @@ public abstract class Persona {
         this.nombre = nombre;
     }
 
-    public String getSeguNombre() {
-        return seguNombre;
+    public String getApellido() {
+        return apellido;
     }
 
-    public void setSeguNombre(String seguNombre) {
-        this.seguNombre = seguNombre;
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
     }
 
-    public String getApellidoPat() {
-        return apellidoPat;
+    public String getCorreo() {
+        return correo;
     }
 
-    public void setApellidoPat(String apellidoPat) {
-        this.apellidoPat = apellidoPat;
-    }
-
-    public String getApellidoMat() {
-        return apellidoMat;
-    }
-
-    public void setApellidoMat(String apellitoMat) {
-        this.apellidoMat = apellitoMat;
+    public void setCorreo(String correo) {
+        this.correo = correo;
     }
 
     public int getNumeroContacto() {
@@ -66,18 +61,33 @@ public abstract class Persona {
         this.numeroContacto = numeroContacto;
     }
 
-    //==================================
+    public int getNumeroDepartamento() {
+        return numeroDepartamento;
+    }
+
+    public void setNumeroDepartamento(int numeroDepartamento) {
+        this.numeroDepartamento = numeroDepartamento;
+    }
+
+    public double getMultasAcumuladas() {
+        return multasAcumuladas;
+    }
+
+    public void setMultasAcumuladas(double multasAcumuladas) {
+        this.multasAcumuladas = multasAcumuladas;
+    }
+
+
+    //============Termino Getter and Setters==================
 
     @Override
     public String toString() {
-        return "RUN: " + run +
-                "\nNombre Completo: " + getNombreCompleto() +
-                "\nNúmero de Contacto: " + ingresoNumeroContacto();
+        return "RUT: " + run + " | " + nombre + " " + apellido + " | Depto " + numeroDepartamento;
     }
-    public String getNombreCompleto(){
-        return this.nombre +" "+ this.seguNombre +" "+
-                this.apellidoPat +" " + this.apellidoMat;
-    }
+    //Validaciones cambios por nombre y apellido
+    //public String getNombreCompleto(){
+    //    return this.nombre +" "+ this.seguNombre +" "+
+    //            this.apellidoPat +" " + this.apellidoMat;}
 
     public String ingresoNumeroContacto(){
         if (numeroContacto == 0){
@@ -93,11 +103,10 @@ public abstract class Persona {
         return "+56 " + num;
     }
 
-    //==================================
+    //=====Metodo Abstracto(Arrendador y Propietario)=======
 
-    public abstract String getRolCondominio();
+    public abstract String getTipo();
 
-    public abstract boolean ingresoAutorizado();
 
 
 }
