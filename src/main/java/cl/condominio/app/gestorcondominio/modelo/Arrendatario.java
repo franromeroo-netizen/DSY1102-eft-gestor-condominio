@@ -46,21 +46,6 @@ public class Arrendatario extends Persona {
         this.fechaInicioAlojamiento = inicio;
         this.fechaFinAlojamiento = fin;
     }
-
-    // Las dos fechas se cambian juntas para poder validar que el período tenga sentido
-    public void setPeriodoAlojamiento(LocalDate inicio, LocalDate fin) {
-        if (inicio == null) {
-            throw new IllegalArgumentException("Fecha de inicio de alojamiento: no puede estar vacía.");
-        }
-        if (fin == null) {
-            throw new IllegalArgumentException("Fecha de fin de alojamiento: no puede estar vacía.");
-        }
-        if (!fin.isAfter(inicio)) {
-            throw new IllegalArgumentException("La fecha de fin de alojamiento debe ser posterior a la fecha de inicio.");
-        }
-        this.fechaInicioAlojamiento = inicio;
-        this.fechaFinAlojamiento = fin;
-    }
     @Override
     public String getTipo() {
         return "Arrendatario";
