@@ -10,15 +10,14 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="700.0" prefWidth="900.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.condominio.app.gestorcondominio.controller.PrincipalController">
+<VBox prefHeight="780.0" prefWidth="1000.0" spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.condominio.app.gestorcondominio.controller.PrincipalController">
+    <stylesheets>
+        <URL value="@estilos.css" />
+    </stylesheets>
     <children>
-        <Label text="Registro de residentes">
-            <font>
-                <Font name="System Bold" size="22.0" />
-            </font>
-        </Label>
+        <Label styleClass="titulo" text="Registro de residentes" />
+        <Label fx:id="lblIndicadores" styleClass="indicadores" text="Residentes registrados: 0" />
         <GridPane hgap="15.0" vgap="10.0">
             <children>
                 <Label text="Tipo de residente" GridPane.rowIndex="0" />
@@ -35,6 +34,10 @@
                 <TextField fx:id="txtCorreo" prefWidth="250.0" promptText="Ejemplo: nombre@correo.cl" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                 <Label text="Departamento" GridPane.rowIndex="6" />
                 <ComboBox fx:id="cmbDepartamento" prefWidth="250.0" promptText="Seleccione un departamento" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Label text="Inicio de alojamiento" GridPane.rowIndex="7" />
+                <TextField fx:id="txtFechaInicio" prefWidth="250.0" promptText="dd/MM/aaaa (solo arrendatarios)" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <Label text="Fin de alojamiento" GridPane.rowIndex="8" />
+                <TextField fx:id="txtFechaFin" prefWidth="250.0" promptText="dd/MM/aaaa (solo arrendatarios)" GridPane.columnIndex="1" GridPane.rowIndex="8" />
             </children>
         </GridPane>
         <HBox spacing="10.0">
@@ -46,13 +49,20 @@
                 <Button mnemonicParsing="false"  text="Ver ficha / gastos" />
             </children>
         </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label styleClass="subtitulo" text="Buscar" />
+                <TextField fx:id="txtBuscar" prefWidth="350.0" promptText="RUT, nombre, apellido, tipo o departamento" />
+            </children>
+        </HBox>
         <TableView fx:id="tablaPersonas" prefHeight="260.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo" />
                 <TableColumn fx:id="colRut" prefWidth="130.0" text="RUT" />
                 <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre" />
                 <TableColumn fx:id="colApellido" prefWidth="150.0" text="Apellido" />
-                <TableColumn fx:id="colDepto" prefWidth="100.0" text="Depto" />
+                <TableColumn fx:id="colDepto" prefWidth="70.0" text="Depto" />
+                <TableColumn fx:id="colPeriodo" prefWidth="190.0" text="Período de alojamiento" />
                 <TableColumn fx:id="colTotal" prefWidth="160.0" text="Total a pagar" />
             </columns>
         </TableView>

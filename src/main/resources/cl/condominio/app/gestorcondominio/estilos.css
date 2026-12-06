@@ -1,0 +1,57 @@
+/* Hoja de estilos del Gestor de Condominio: tonos verde/azul sobrio */
+.root {
+    -fx-font-family: "Segoe UI", "System";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f7f6;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f4e5f;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2a6f6b;
+}
+
+.indicadores {
+    -fx-background-color: #1f4e5f;
+    -fx-text-fill: white;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 4;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #2a6f6b;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #1f5754; }
+.button-peligro { -fx-background-color: #b23a3a; }
+.button-peligro:hover { -fx-background-color: #8f2d2d; }
+.button-neutro { -fx-background-color: #6b7c85; }
+.button-neutro:hover { -fx-background-color: #55646c; }
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2a6f6b;
+    -fx-border-radius: 3;
+}
+
+.table-view .column-header-background { -fx-background-color: #1f4e5f; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }
+.table-row-cell:selected { -fx-background-color: #9fd3c7; }
+.table-row-cell:selected .text { -fx-fill: #10302e; }
+
+.msg-ok, .msg-info, .msg-error {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+}
+.msg-ok    { -fx-background-color: #e6f4ea; -fx-border-color: #9bcfa8; -fx-text-fill: #1e4620; }
+.msg-info  { -fx-background-color: #e8f1f6; -fx-border-color: #a8c1d9; -fx-text-fill: #1f3a56; }
+.msg-error { -fx-background-color: #fbeaea; -fx-border-color: #e0a3a3; -fx-text-fill: #8a1f1f; }
