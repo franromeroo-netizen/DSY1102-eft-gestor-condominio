@@ -1,6 +1,6 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
-public class Propietario extends Persona {
+public class Propietario extends Persona implements Calculable {
 
     public Propietario() {
     }
@@ -14,4 +14,8 @@ public class Propietario extends Persona {
         return "Propietario";
     }
 
+    @Override
+    public double calcularTotalAPagar() {
+        return GastosComunes.calcularSubtotal() + getMultasAcumuladas();
+    }
 }

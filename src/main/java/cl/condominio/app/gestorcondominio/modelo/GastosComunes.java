@@ -10,6 +10,9 @@ public class GastosComunes {
     public static final double LUZ = 15000;
     public static final double AGUA = 10000;
 
+    // Recargo que se aplica a los gastos fijos de un arrendatario (10 %)
+    public static final double RECARGO_ARRENDATARIO = 0.10;
+
     // Suma de los tres gastos fijos = 105.000
     public static double calcularSubtotal() {
         return GASTO_COMUN + LUZ + AGUA;

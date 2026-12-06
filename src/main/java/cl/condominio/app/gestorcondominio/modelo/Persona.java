@@ -107,6 +107,9 @@ public abstract class Persona {
 
     public abstract String getTipo();
 
-
+    // Período de alojamiento en texto. Por defecto no aplica; Arrendatario lo redefine.
+    public String getPeriodoAlojamiento() {
+        return "No aplica";
+    }
 
 }
