@@ -1,6 +1,6 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
-public class Propietario extends Persona implements Calculable {
+public class Propietario extends Persona {
 
     public Propietario() {
     }
