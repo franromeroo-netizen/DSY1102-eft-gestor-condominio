@@ -14,8 +14,10 @@ public class Propietario extends Persona implements Calculable {
         return "Propietario";
     }
 
+    // Regla del propietario: gastos fijos + multas
     @Override
     public double calcularTotalAPagar() {
         return GastosComunes.calcularSubtotal() + getMultasAcumuladas();
     }
+
 }

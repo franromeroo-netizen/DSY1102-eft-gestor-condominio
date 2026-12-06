@@ -1,16 +1,17 @@
-package cl.condominio.app.gestorcondominio.modelo;
+import cl.condominio.app.gestorcondominio.modelo.GastosComunes;
+import cl.condominio.app.gestorcondominio.modelo.Persona;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 
-public class Arrendatario extends Persona implements Calculable {
+public class Arrendatario extends Persona {
 
-    // Formato de fecha usado en toda la aplicación: dd/MM/aaaa (modo estricto: rechaza 31/02/2026)
+
     public static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
-    // Período de alojamiento (solo los arrendatarios lo tienen)
+
     private LocalDate fechaInicioAlojamiento;
     private LocalDate fechaFinAlojamiento;
 
@@ -46,12 +47,27 @@ public class Arrendatario extends Persona implements Calculable {
         this.fechaInicioAlojamiento = inicio;
         this.fechaFinAlojamiento = fin;
     }
+
+    // Las dos fechas se cambian juntas para poder validar que el período tenga sentido
+    public void setPeriodoAlojamiento(LocalDate inicio, LocalDate fin) {
+        if (inicio == null) {
+            throw new IllegalArgumentException("Fecha de inicio de alojamiento: no puede estar vacía.");
+        }
+        if (fin == null) {
+            throw new IllegalArgumentException("Fecha de fin de alojamiento: no puede estar vacía.");
+        }
+        if (!fin.isAfter(inicio)) {
+            throw new IllegalArgumentException("La fecha de fin de alojamiento debe ser posterior a la fecha de inicio.");
+        }
+        this.fechaInicioAlojamiento = inicio;
+        this.fechaFinAlojamiento = fin;
+    }
     @Override
     public String getTipo() {
         return "Arrendatario";
     }
 
-    // Redefine el metodo de Persona: aqui sí hay un período que mostrar
+    // Redefine el método de Persona: aquí sí hay un período que mostrar
     @Override
     public String getPeriodoAlojamiento() {
         if (fechaInicioAlojamiento == null || fechaFinAlojamiento == null) {
