@@ -1,6 +1,6 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
-public abstract class Persona {
+public abstract class Persona implements Calculable {
     private String run, nombre, apellido, correo;
     private int numeroContacto, numeroDepartamento;
     private double multasAcumuladas;
