@@ -42,11 +42,11 @@
         </GridPane>
         <HBox spacing="10.0">
             <children>
-                <Button mnemonicParsing="false"  text="Registrar" />
-                <Button mnemonicParsing="false"  text="Modificar" />
-                <Button mnemonicParsing="false"  text="Eliminar" />
-                <Button mnemonicParsing="false"  text="Limpiar" />
-                <Button mnemonicParsing="false"  text="Ver ficha / gastos" />
+                <Button mnemonicParsing="false" onAction="#registrar" text="Registrar" />
+                <Button mnemonicParsing="false" onAction="#modificar" text="Modificar" />
+                <Button mnemonicParsing="false" onAction="#eliminar" styleClass="button-peligro" text="Eliminar" />
+                <Button mnemonicParsing="false" onAction="#limpiar" styleClass="button-neutro" text="Limpiar" />
+                <Button mnemonicParsing="false" onAction="#verFicha" text="Ver ficha / gastos" />
             </children>
         </HBox>
         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -66,7 +66,7 @@
                 <TableColumn fx:id="colTotal" prefWidth="160.0" text="Total a pagar" />
             </columns>
         </TableView>
-        <Label fx:id="lblMensaje" minHeight="40.0" text="Complete los datos para registrar un residente." wrapText="true" />
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="40.0" text="Complete los datos para registrar un residente." wrapText="true" />
     </children>
     <padding>
         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
