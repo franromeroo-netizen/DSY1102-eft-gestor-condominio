@@ -1,5 +1,4 @@
-import cl.condominio.app.gestorcondominio.modelo.GastosComunes;
-import cl.condominio.app.gestorcondominio.modelo.Persona;
+package cl.condominio.app.gestorcondominio.modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
