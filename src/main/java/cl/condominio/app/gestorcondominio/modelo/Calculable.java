@@ -1,7 +1,7 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
-public interface Calculable {
 
+public interface Calculable {
 
     double calcularTotalAPagar();
 

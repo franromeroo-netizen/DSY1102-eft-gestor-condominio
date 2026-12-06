@@ -1,6 +1,6 @@
 package cl.condominio.app.gestorcondominio.modelo;
 
-public abstract class Persona {
+public abstract class Persona implements Calculable {
     private String run, nombre, apellido, correo;
     private int numeroContacto, numeroDepartamento;
     private double multasAcumuladas;
@@ -87,7 +87,7 @@ public abstract class Persona {
     //Validaciones cambios por nombre y apellido
     //public String getNombreCompleto(){
     //    return this.nombre +" "+ this.seguNombre +" "+
-    //            this.apellidoPat +" " + this.apellidoMat;}
+    //            this.apellidoPat +" " + this.apellidoMat
 
     public String ingresoNumeroContacto(){
         if (numeroContacto == 0){
@@ -106,6 +106,13 @@ public abstract class Persona {
     //=====Metodo Abstracto(Arrendador y Propietario)=======
 
     public abstract String getTipo();
+
+    // calcularTotalAPagar() viene de la interfaz Calculable y lo implementa cada subclase.
+
+    // Período de alojamiento en texto. Por defecto no aplica; Arrendatario lo redefine.
+    public String getPeriodoAlojamiento() {
+        return "No aplica";
+    }
 
 
 

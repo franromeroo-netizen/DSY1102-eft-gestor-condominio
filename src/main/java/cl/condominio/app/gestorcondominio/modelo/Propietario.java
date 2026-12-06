@@ -14,4 +14,10 @@ public class Propietario extends Persona {
         return "Propietario";
     }
 
+    // Regla del propietario: gastos fijos + multas
+    @Override
+    public double calcularTotalAPagar() {
+        return GastosComunes.calcularSubtotal() + getMultasAcumuladas();
+    }
+
 }
